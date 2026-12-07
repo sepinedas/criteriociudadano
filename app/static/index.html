@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criterio Ciudadano</title>
+<link rel="icon" href="/static/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="/static/logo.png" alt="" class="logo">
+    <div>
+      <h1>Criterio Ciudadano</h1>
+      <p class="tag">Verificamos lo que se dice. Reconocemos lo que vale.</p>
+    </div>
+  </div>
+  <div class="chips" id="statusChips"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-view="review">Revisión <span class="badge" id="badgeReview">0</span></button>
+  <button class="tab" data-view="posts">Publicaciones <span class="badge" id="badgeNew">0</span></button>
+  <button class="tab" data-view="accounts">Cuentas</button>
+  <button class="tab" data-view="balance">Balance</button>
+</nav>
+
+<main>
+  <!-- REVISIÓN -->
+  <section id="view-review" class="view active">
+    <div class="toolbar">
+      <div class="pills" id="reviewFilters">
+        <button class="pill active" data-status="pendiente">Pendientes</button>
+        <button class="pill" data-status="aprobado">Aprobados</button>
+        <button class="pill" data-status="publicado">Publicados</button>
+        <button class="pill" data-status="rechazado">Rechazados</button>
+        <button class="pill" data-status="sin_borrador">Sin borrador</button>
+        <button class="pill" data-status="todos">Todos</button>
+      </div>
+    </div>
+    <div id="reviewList" class="cards"></div>
+  </section>
+
+  <!-- PUBLICACIONES -->
+  <section id="view-posts" class="view">
+    <div class="toolbar">
+      <button class="btn primary" id="btnCollect">⟳ Recolectar de X</button>
+      <button class="btn" id="btnAnalyze">🔎 Analizar pendientes</button>
+      <label class="inline">por lote
+        <select id="analyzeLimit"><option>1</option><option>3</option><option selected>5</option><option>10</option></select>
+      </label>
+      <span class="spacer"></span>
+      <select id="postFilter">
+        <option value="">Todas</option>
+        <option value="nuevo" selected>Sin analizar</option>
+        <option value="analizado">Analizadas</option>
+        <option value="error">Con error</option>
+        <option value="descartado">Descartadas</option>
+      </select>
+    </div>
+
+    <details class="panel">
+      <summary>➕ Agregar publicación manualmente</summary>
+      <form id="manualForm" class="grid-form">
+        <label>Autor (@usuario)<input name="author_handle" required placeholder="usuario"></label>
+        <label>Enlace al post (opcional)<input name="url" type="url" placeholder="https://x.com/usuario/status/…"></label>
+        <label class="wide">Texto<textarea name="text" required rows="3" placeholder="Pegá aquí el texto de la publicación"></textarea></label>
+        <div class="wide"><button class="btn primary">Agregar</button></div>
+      </form>
+    </details>
+
+    <div id="postList" class="list"></div>
+  </section>
+
+  <!-- CUENTAS -->
+  <section id="view-accounts" class="view">
+    <details class="panel" open>
+      <summary>➕ Seguir una cuenta</summary>
+      <form id="accountForm" class="grid-form">
+        <label>Usuario de X<input name="handle" required placeholder="@usuario"></label>
+        <label>Nombre (opcional)<input name="name" placeholder="Nombre visible"></label>
+        <label>Tipo<select name="category" id="catSelect"></select></label>
+        <label>Afinidad<select name="leaning" id="leanSelect"></select></label>
+        <div class="wide"><button class="btn primary">Agregar cuenta</button></div>
+      </form>
+      <p class="hint">La afinidad solo sirve para medir el balance de la cuenta. No se le envía a Claude.</p>
+    </details>
+    <div id="accountList" class="list"></div>
+  </section>
+
+  <!-- BALANCE -->
+  <section id="view-balance" class="view">
+    <div class="balance-grid">
+      <div class="panel static"><h2>Análisis por afinidad</h2><div id="balAnalyzed"></div></div>
+      <div class="panel static"><h2>Publicado por afinidad</h2><div id="balPublished"></div></div>
+      <div class="panel static"><h2>Cuentas seguidas</h2><div id="balFollowed"></div></div>
+      <div class="panel static"><h2>Uso de Claude</h2><div id="balUsage"></div></div>
+    </div>
+    <div class="panel static"><h2>Análisis por tipo de cuenta</h2><div id="balCategory"></div></div>
+    <div id="legend" class="legend"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="busy" class="busy" hidden><div class="spinner"></div><p id="busyText">Trabajando…</p></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
