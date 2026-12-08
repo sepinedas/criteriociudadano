@@ -1,0 +1,34 @@
+---
+import { SITE } from '../config';
+
+interface Props {
+  url: string;
+  text: string;
+}
+const { url, text } = Astro.props;
+const enc = encodeURIComponent;
+const xUrl = `https://x.com/intent/post?text=${enc(text)}&url=${enc(url)}&via=${SITE.xHandle}`;
+const waUrl = `https://wa.me/?text=${enc(`${text} ${url}`)}`;
+const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`;
+---
+<div class="share" data-url={url} data-text={text}>
+  <span class="share-label">Compartir</span>
+  <a class="btn x" href={xUrl} target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    Publicar en X
+  </a>
+  <a class="btn" href={waUrl} target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href={fbUrl} target="_blank" rel="noopener">Facebook</a>
+  <button class="btn copy" type="button">Copiar enlace</button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.share').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('.copy');
+    btn?.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(box.dataset.url ?? location.href);
+      const prev = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => (btn.textContent = prev), 1800);
+    });
+  });
+</script>

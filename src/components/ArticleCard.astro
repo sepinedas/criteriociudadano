@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TIPOS, formatDate } from '../config';
+import { readingTime } from '../lib';
+
+interface Props {
+  articulo: CollectionEntry<'articulos'>;
+  featured?: boolean;
+}
+const { articulo, featured = false } = Astro.props;
+const { title, description, date, tipo, draft } = articulo.data;
+---
+<article class:list={['card', { featured }]}>
+  <p class="meta">
+    <a class:list={['tag', tipo]} href={`${TIPOS[tipo].path}/`}>{TIPOS[tipo].label}</a>
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    <span>· {readingTime(articulo.body)} min</span>
+    {draft && <span class="draft">Borrador</span>}
+  </p>
+  <h2><a href={`/articulos/${articulo.id}/`}>{title}</a></h2>
+  <p class="desc">{description}</p>
+</article>

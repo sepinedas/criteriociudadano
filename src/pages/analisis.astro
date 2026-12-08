@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArticulos } from '../lib';
+
+const articulos = await getArticulos('analisis');
+---
+<Base title="Análisis" description="Piezas con datos, fuentes y metodología: qué se dijo, qué dicen los datos y qué falta.">
+  <header class="page-head">
+    <h1>Análisis</h1>
+    <p>Piezas con datos, fuentes y metodología: qué se dijo, qué dicen los datos y qué falta.</p>
+  </header>
+  {articulos.length === 0 && <p class="empty">Todavía no hay artículos en esta sección.</p>}
+  <div class="grid">
+    {articulos.map((a) => <ArticleCard articulo={a} />)}
+  </div>
+</Base>

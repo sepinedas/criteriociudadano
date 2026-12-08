@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getArticulos } from '../../lib';
+import { slugify } from '../../config';
+
+const articulos = await getArticulos();
+const conteo = new Map<string, number>();
+articulos.forEach((a) => a.data.temas.forEach((t) => conteo.set(t, (conteo.get(t) ?? 0) + 1)));
+const temas = [...conteo.entries()].sort((a, b) => b[1] - a[1]);
+---
+<Base title="Temas" description="Todos los temas tratados en Criterio Ciudadano.">
+  <header class="page-head"><h1>Temas</h1></header>
+  {temas.length === 0 && <p class="empty">Todavía no hay temas.</p>}
+  <p class="chips">
+    {temas.map(([t, n]) => <a class="chip big" href={`/temas/${slugify(t)}/`}>{t} <small>({n})</small></a>)}
+  </p>
+</Base>

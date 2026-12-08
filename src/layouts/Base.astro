@@ -1,0 +1,98 @@
+---
+import '@fontsource/bebas-neue';
+import '../styles/global.css';
+import { SITE } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  largeImage?: boolean;
+  type?: 'website' | 'article';
+  published?: Date;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = SITE.defaultImage,
+  largeImage = false,
+  type = 'website',
+  published,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — Análisis y opinión`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Inicio' },
+  { href: '/analisis/', label: 'Análisis' },
+  { href: '/opinion/', label: 'Opinión' },
+  { href: '/temas/', label: 'Temas' },
+  { href: '/sobre/', label: 'Sobre' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Vista previa al compartir en X, WhatsApp, Facebook, etc. -->
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content={largeImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:site" content={`@${SITE.xHandle}`} />
+    <meta name="twitter:creator" content={`@${SITE.xHandle}`} />
+    <meta name="twitter:title" content={title ?? SITE.name} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/">
+          <img src="/logo.png" alt="" width="56" height="56" />
+          <span>Criterio Ciudadano</span>
+        </a>
+        <nav aria-label="Principal">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="wrap">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <p>
+          <strong>Criterio Ciudadano</strong> · Análisis y opinión sobre Costa Rica.
+        </p>
+        <p class="foot-links">
+          <a href="/correcciones/">Correcciones</a>
+          <a href="/rss.xml">RSS</a>
+          <a href={`https://x.com/${SITE.xHandle}`} rel="me noopener" target="_blank">@{SITE.xHandle} en X</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

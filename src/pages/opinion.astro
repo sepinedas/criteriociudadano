@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArticulos } from '../lib';
+
+const articulos = await getArticulos('opinion');
+---
+<Base title="Opinión" description="Columnas de opinión: juicio propio, argumentado y claramente separado de los hechos.">
+  <header class="page-head">
+    <h1>Opinión</h1>
+    <p>Columnas de opinión: juicio propio, argumentado y claramente separado de los hechos.</p>
+  </header>
+  {articulos.length === 0 && <p class="empty">Todavía no hay artículos en esta sección.</p>}
+  <div class="grid">
+    {articulos.map((a) => <ArticleCard articulo={a} />)}
+  </div>
+</Base>

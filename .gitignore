@@ -1,7 +1,11 @@
+node_modules/
+dist/
+.astro/
 .env
+.DS_Store
+# Restos locales de la app anterior (no subir)
 .venv/
+data/
 __pycache__/
 *.pyc
-data/
 *.db
-.DS_Store

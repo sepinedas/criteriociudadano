@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArticulos } from '../lib';
+
+const articulos = await getArticulos();
+const [destacado, ...resto] = articulos;
+---
+<Base>
+  <section class="hero">
+    <h1>Datos, fuentes y criterio propio</h1>
+    <p>Análisis y opinión sobre la vida pública de Costa Rica. Cada afirmación con su fuente; cada opinión, identificada como tal.</p>
+  </section>
+
+  {articulos.length === 0 && <p class="empty">Pronto publicaremos el primer artículo.</p>}
+  {destacado && <ArticleCard articulo={destacado} featured />}
+  {resto.length > 0 && (
+    <>
+      <h2 class="section-title">Más recientes</h2>
+      <div class="grid">
+        {resto.slice(0, 12).map((a) => <ArticleCard articulo={a} />)}
+      </div>
+    </>
+  )}
+</Base>

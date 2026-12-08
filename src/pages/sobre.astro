@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Sobre el proyecto" description="Qué es Criterio Ciudadano y cómo trabajamos.">
+  <article class="post">
+    <header><h1>Sobre Criterio Ciudadano</h1></header>
+    <div class="prose">
+      <p>
+        <strong>Criterio Ciudadano</strong> es un espacio independiente de análisis y opinión sobre la vida pública
+        de Costa Rica. Nace de la cuenta <a href={`https://x.com/${SITE.xHandle}`}>@{SITE.xHandle}</a> para
+        desarrollar con calma lo que en 280 caracteres no cabe.
+      </p>
+      <h2>Cómo trabajamos</h2>
+      <ul>
+        <li><strong>Análisis</strong>: partimos de lo que se dijo o se decidió y lo contrastamos con datos y fuentes primarias (leyes, informes de la Contraloría, el INEC, el BCCR, actas legislativas…). Cada dato lleva su enlace.</li>
+        <li><strong>Opinión</strong>: columnas con juicio propio, siempre identificadas como opinión.</li>
+        <li><strong>Imparcialidad</strong>: evaluamos afirmaciones y decisiones, no colores políticos.</li>
+        <li><strong>Correcciones</strong>: si nos equivocamos, lo corregimos a la vista. Ver la <a href="/correcciones/">política de correcciones</a>.</li>
+      </ul>
+      <h2>Contacto</h2>
+      <p>Por mensaje directo en X: <a href={`https://x.com/${SITE.xHandle}`}>@{SITE.xHandle}</a>.</p>
+    </div>
+  </article>
+</Base>

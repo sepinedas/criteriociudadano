@@ -1,86 +1,72 @@
-# Criterio Ciudadano
+# Criterio Ciudadano — sitio web
 
-Sistema web local para la cuenta de X **Criterio Ciudadano**. Recolecta lo que publican las cuentas que seguís (figuras políticas, diputados, ministros, expresidentes, juristas, periodistas y medios), lo verifica con Claude y búsqueda web, y prepara borradores para que vos los revisés y aprobés antes de publicar.
+Sitio de análisis y opinión de **Criterio Ciudadano** ([@crit_ciudadano](https://x.com/crit_ciudadano)), publicado en **https://criteriociudadanocr.com**.
 
+Hecho con [Astro](https://astro.build): un sitio estático, rápido y gratis de alojar en GitHub Pages. Los artículos son archivos Markdown.
+
+## Escribir un artículo
+
+1. Creá un archivo en `src/content/articulos/`, por ejemplo `presupuesto-2027.md`. El nombre del archivo es la dirección: `criteriociudadanocr.com/articulos/presupuesto-2027/`.
+2. Empezalo con este encabezado:
+
+```markdown
+---
+title: "Título del artículo"
+description: "Resumen de una o dos líneas (aparece en la portada y al compartir)."
+date: 2026-12-08
+tipo: analisis          # analisis | opinion
+temas: ["Economía", "Asamblea Legislativa"]
+tweet: "Texto sugerido para el botón «Publicar en X» (opcional)"
+# image: ./imagenes/portada.jpg   # opcional, idealmente 1200×630
+# imageAlt: "Descripción de la imagen"
+# updated: 2026-12-10   # si corregís algo
+# draft: true           # borrador: no se publica
+---
+
+Aquí va el texto en Markdown...
 ```
- X (cuentas seguidas) ──► Recolectar ──► Analizar con Claude ──► Revisión humana ──► Publicar en X
-                                         (búsqueda web +                (aprobar, editar,     (como cita del
-                                          clasificación)                 rechazar)             post original)
-```
 
-**Nada se publica sin tu aprobación.** La recolección y el análisis pueden ser automáticos; la publicación, nunca.
+Mirá `src/content/articulos/plantilla-analisis.md` como ejemplo (es un borrador, no se publica).
 
-## Clasificaciones
+3. Guardá, hacé commit y push a `main`: el sitio se actualiza solo en uno o dos minutos.
 
-| Veredicto | Significado | ¿Genera borrador? |
-|---|---|---|
-| ❌ Falso | Contradice datos verificables | Sí, con fuente |
-| ⚠️ Engañoso | Tiene parte de verdad pero omite contexto o exagera | Sí, con fuente |
-| 💬 Opinión debatible | Juicio de valor; se debate, no se "refuta" | Sí |
-| ✅ Cierto y valioso | Correcto y relevante; se reconoce | Sí |
-| No verificable | No hay fuentes concluyentes | No |
-| Irrelevante | Saludos, agenda, promoción | No |
+También podés crear o editar artículos directamente desde github.com (botón **Add file → Create new file** dentro de `src/content/articulos/`).
 
-El prompt de Claude está en `app/analyzer.py` (`SYSTEM_PROMPT`). Exige imparcialidad, separar hechos de opiniones, preferir fuentes primarias costarricenses y, ante la duda, no acusar de falsedad.
+## Compartir en X
 
-## Requisitos
+Cada artículo tiene botones **Publicar en X**, WhatsApp, Facebook y **Copiar enlace**. Al pegar el enlace en X aparece una tarjeta con título, resumen e imagen (etiquetas Open Graph / Twitter Card). Si el artículo tiene `image`, la tarjeta sale grande; si no, usa el logo.
 
-- Python 3.10 o superior
-- Una clave de la API de Claude: <https://console.anthropic.com>
-- Para recolectar y publicar en X: una app en <https://developer.x.com> con un plan que permita **leer timelines** de otras cuentas (el plan gratuito no siempre lo permite; revisá los planes y precios vigentes).
+Sugerencia: publicá un hilo corto con las ideas clave y poné el enlace al final o en una respuesta.
 
-## Instalación y uso
+## Ver el sitio en tu computadora
 
-**macOS / Linux**
+Requiere Node.js 22 o superior.
+
 ```bash
-./iniciar.sh
+npm install
+npm run dev      # http://localhost:4321 (muestra también los borradores)
+npm run build    # genera el sitio final en dist/
 ```
 
-**Windows**: doble clic en `iniciar.bat`.
+## Publicación (una sola vez)
 
-La primera vez se crea un entorno virtual, se instalan las dependencias y se genera el archivo `.env`. Abrilo, completá tus claves y volvé a iniciar. Luego abrí <http://localhost:8000>.
+1. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. En la misma página, **Custom domain**: `criteriociudadanocr.com` y activá **Enforce HTTPS** cuando esté disponible.
+3. En tu proveedor del dominio, configurá el DNS:
+   - Registros `A` para `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - Registro `CNAME` para `www`: `sepinedas.github.io`
 
-Para probar la interfaz sin claves, en la pestaña **Revisión** tocá **Cargar datos de ejemplo**: se agregan cuentas y análisis ficticios.
-
-### Flujo de trabajo
-
-1. **Cuentas**: agregá las cuentas a seguir, con su tipo y afinidad (oficialismo, oposición, independiente). La afinidad solo sirve para medir el balance; Claude no la ve.
-2. **Publicaciones**: tocá *Recolectar de X* (o agregá un post a mano pegando el texto y el enlace). Luego *Analizar pendientes*.
-3. **Revisión**: leé el veredicto, la explicación y las fuentes. Editá el borrador si hace falta y aprobalo o rechazalo.
-4. **Publicar**: los aprobados se publican como **cita** del post original. Con `DRY_RUN=true` (por defecto) solo se simula.
-5. **Balance**: revisá que las refutaciones y los reconocimientos no se concentren en un solo sector.
-
-## Configuración (`.env`)
-
-| Variable | Para qué |
-|---|---|
-| `ANTHROPIC_API_KEY` | Análisis con Claude |
-| `CLAUDE_MODEL` | Modelo (por defecto `claude-sonnet-5-5`) |
-| `MAX_SEARCHES_PER_POST` | Límite de búsquedas web por análisis (controla el costo) |
-| `X_BEARER_TOKEN` | Leer publicaciones de X |
-| `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET` | Publicar desde la cuenta (la app necesita permiso *Read and write*) |
-| `DRY_RUN` | `true` = no publica nada de verdad |
-| `COLLECT_MAX_PER_ACCOUNT` | Posts por cuenta en cada recolección |
-| `AUTO_COLLECT_MINUTES` | Recolección + análisis automático cada N minutos (0 = apagado) |
-| `AUTO_ANALYZE_LIMIT` | Cuántos posts analizar en cada ciclo automático |
-
-Los datos se guardan en `data/criterio.db` (SQLite). Para empezar de cero, borrá ese archivo.
-
-## Recomendaciones antes de publicar en serio
-
-- Revisá personalmente las fuentes de todo lo que vayás a calificar como **falso** o **engañoso**, sobre todo si la confianza es menor al 70 %. Claude puede equivocarse, y una acusación errónea contra una figura pública puede traer consecuencias legales.
-- Marcá la cuenta como **automatizada** en la configuración de X y declarala en la bio ("con apoyo de IA").
-- Corregí públicamente cuando te equivoqués. Es lo que más credibilidad da.
-- Seguí cuentas de todo el espectro en proporciones similares y vigilá la pestaña **Balance**.
+El archivo `public/CNAME` ya tiene el dominio. GitHub Pages en un repositorio privado requiere un plan pago; con el repositorio público es gratis.
 
 ## Estructura
 
 ```
-app/
-  main.py        API y servidor (FastAPI)
-  analyzer.py    Análisis con Claude + búsqueda web
-  x_client.py    Lectura y publicación en X (tweepy)
-  db.py          Base de datos SQLite
-  demo.py        Datos ficticios de ejemplo
-  static/        Interfaz web
+src/
+  content/articulos/   ← tus artículos (.md)
+  pages/               ← portada, secciones, sobre, correcciones, RSS
+  components/          ← tarjeta de artículo, botones para compartir
+  layouts/Base.astro   ← encabezado, pie y etiquetas para redes
+  styles/global.css    ← colores y tipografía
+  config.ts            ← nombre del sitio, usuario de X, descripción
+public/                ← logo, favicon, CNAME
 ```

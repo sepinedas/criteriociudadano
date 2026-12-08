@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticulos } from '../../lib';
+import { slugify } from '../../config';
+
+export async function getStaticPaths() {
+  const articulos = await getArticulos();
+  const temas = new Set(articulos.flatMap((a) => a.data.temas));
+  return [...temas].map((nombre) => ({
+    params: { tema: slugify(nombre) },
+    props: { nombre, articulos: articulos.filter((a) => a.data.temas.includes(nombre)) },
+  }));
+}
+const { nombre, articulos } = Astro.props;
+---
+<Base title={`Tema: ${nombre}`} description={`Análisis y opinión sobre ${nombre}.`}>
+  <header class="page-head">
+    <p class="kicker"><a href="/temas/">Temas</a></p>
+    <h1>{nombre}</h1>
+  </header>
+  <div class="grid">{articulos.map((a) => <ArticleCard articulo={a} />)}</div>
+</Base>
