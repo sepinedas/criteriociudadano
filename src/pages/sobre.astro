@@ -7,8 +7,8 @@ import { SITE } from '../config';
     <header><h1>Sobre Criterio Ciudadano</h1></header>
     <div class="prose">
       <p>
-        <strong>Criterio Ciudadano</strong> es un espacio independiente de análisis y opinión sobre la vida pública
-        de Costa Rica. Nace de la cuenta <a href={`https://x.com/${SITE.xHandle}`}>@{SITE.xHandle}</a> para
+        <strong>Criterio Ciudadano</strong> es un espacio de análisis político independiente sobre Costa Rica:
+        verificamos afirmaciones, contrastamos datos y reconocemos aportes valiosos, sin banderas partidarias. Nace de la cuenta <a href={`https://x.com/${SITE.xHandle}`}>@{SITE.xHandle}</a> para
         desarrollar con calma lo que en 280 caracteres no cabe.
       </p>
       <h2>Cómo trabajamos</h2>
@@ -19,7 +19,10 @@ import { SITE } from '../config';
         <li><strong>Correcciones</strong>: si nos equivocamos, lo corregimos a la vista. Ver la <a href="/correcciones/">política de correcciones</a>.</li>
       </ul>
       <h2>Contacto</h2>
-      <p>Por mensaje directo en X: <a href={`https://x.com/${SITE.xHandle}`}>@{SITE.xHandle}</a>.</p>
+      <p>
+        Correo: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+        En X: <a href={`https://x.com/${SITE.xHandle}`}>@{SITE.xHandle}</a>
+      </p>
     </div>
   </article>
 </Base>

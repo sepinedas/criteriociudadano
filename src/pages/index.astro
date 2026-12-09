@@ -2,14 +2,26 @@
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { getArticulos } from '../lib';
+import { SITE } from '../config';
+
+const pilares = [
+  { icon: '✓', label: 'Verificación de datos' },
+  { icon: '▮▮', label: 'Análisis de contexto' },
+  { icon: '⚖', label: 'Temas constitucionales e institucionales' },
+  { icon: '👥', label: 'Debate público informado' },
+];
 
 const articulos = await getArticulos();
 const [destacado, ...resto] = articulos;
 ---
 <Base>
   <section class="hero">
-    <h1>Datos, fuentes y criterio propio</h1>
-    <p>Análisis y opinión sobre la vida pública de Costa Rica. Cada afirmación con su fuente; cada opinión, identificada como tal.</p>
+    <p class="hero-tag">{SITE.tagline}</p>
+    <h1>Análisis político independiente</h1>
+    <p>Verificamos afirmaciones, contrastamos datos y reconocemos aportes valiosos. Pensamiento crítico, sin banderas partidarias.</p>
+    <ul class="pilares">
+      {pilares.map((p) => <li><span aria-hidden="true">{p.icon}</span>{p.label}</li>)}
+    </ul>
   </section>
 
   {articulos.length === 0 && <p class="empty">Pronto publicaremos el primer artículo.</p>}

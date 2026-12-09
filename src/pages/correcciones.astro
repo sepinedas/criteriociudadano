@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
 ---
 <Base title="Política de correcciones" description="Cómo corregimos errores en Criterio Ciudadano.">
   <article class="post">
@@ -12,6 +13,7 @@ import Base from '../layouts/Base.astro';
         <li>Si el error cambia la conclusión, lo decimos también en X, en respuesta a la publicación original.</li>
       </ol>
       <p>Los cambios menores (erratas, formato) no llevan nota.</p>
+      <p>Para reportar un error escribinos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     </div>
   </article>
 </Base>

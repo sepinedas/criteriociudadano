@@ -23,7 +23,6 @@ const relacionados = articulos
   title={title}
   description={description}
   image={image?.src}
-  largeImage={!!image}
   type="article"
   published={date}
 >
@@ -58,7 +57,7 @@ const relacionados = articulos
         </p>
       )}
       <ShareButtons url={url} text={tweet ?? title} />
-      <p class="small">¿Encontraste un error? Escribinos por X a <a href={`https://x.com/${SITE.xHandle}`}>@{SITE.xHandle}</a> y lo corregimos.</p>
+      <p class="small">¿Encontraste un error? Escribinos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o por X a <a href={`https://x.com/${SITE.xHandle}`}>@{SITE.xHandle}</a> y lo corregimos.</p>
     </footer>
   </article>
 

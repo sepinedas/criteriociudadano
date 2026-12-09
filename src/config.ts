@@ -2,11 +2,13 @@
 export const SITE = {
   name: 'Criterio Ciudadano',
   description:
-    'Análisis y opinión sobre la vida pública de Costa Rica: datos, fuentes y criterio propio.',
+    'Análisis político independiente sobre Costa Rica. Verificamos afirmaciones, contrastamos datos y reconocemos aportes valiosos. Pensamiento crítico, sin banderas partidarias.',
+  tagline: 'Pensar. Contrastar. Argumentar.',
   url: 'https://criteriociudadanocr.com',
   xHandle: 'crit_ciudadano',
+  email: 'contacto@criteriociudadano.com',
   lang: 'es-CR',
-  defaultImage: '/foto-perfil.png',
+  defaultImage: '/og-image.png',
 };
 
 export const TIPOS = {

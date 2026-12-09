@@ -1,5 +1,7 @@
 ---
-import '@fontsource/bebas-neue';
+import '@fontsource/montserrat/700.css';
+import '@fontsource/montserrat/800.css';
+import Logo from '../components/Logo.astro';
 import '../styles/global.css';
 import { SITE } from '../config';
 
@@ -16,7 +18,7 @@ const {
   title,
   description = SITE.description,
   image = SITE.defaultImage,
-  largeImage = false,
+  largeImage = true,
   type = 'website',
   published,
 } = Astro.props;
@@ -42,7 +44,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -66,9 +70,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="top">
       <div class="wrap top-inner">
-        <a class="brand" href="/">
-          <img src="/logo.png" alt="" width="56" height="56" />
-          <span>Criterio Ciudadano</span>
+        <a class="brand" href="/" aria-label="Criterio Ciudadano, inicio">
+          <Logo size={52} />
+          <span class="brand-text">Criterio<br />Ciudadano</span>
         </a>
         <nav aria-label="Principal">
           {nav.map((n) => (
@@ -76,6 +80,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           ))}
         </nav>
       </div>
+      <div class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     </header>
 
     <main id="contenido" class="wrap">
@@ -84,10 +89,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
     <footer class="foot">
       <div class="wrap foot-inner">
-        <p>
-          <strong>Criterio Ciudadano</strong> · Análisis y opinión sobre Costa Rica.
-        </p>
+        <div>
+          <p class="foot-brand"><Logo size={36} /> <strong>Criterio Ciudadano</strong></p>
+          <p class="foot-tag">{SITE.tagline}</p>
+        </div>
         <p class="foot-links">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <a href="/correcciones/">Correcciones</a>
           <a href="/rss.xml">RSS</a>
           <a href={`https://x.com/${SITE.xHandle}`} rel="me noopener" target="_blank">@{SITE.xHandle} en X</a>

@@ -34,7 +34,7 @@ También podés crear o editar artículos directamente desde github.com (botón 
 
 ## Compartir en X
 
-Cada artículo tiene botones **Publicar en X**, WhatsApp, Facebook y **Copiar enlace**. Al pegar el enlace en X aparece una tarjeta con título, resumen e imagen (etiquetas Open Graph / Twitter Card). Si el artículo tiene `image`, la tarjeta sale grande; si no, usa el logo.
+Cada artículo tiene botones **Publicar en X**, WhatsApp, Facebook y **Copiar enlace**. Al pegar el enlace en X aparece una tarjeta con título, resumen e imagen (etiquetas Open Graph / Twitter Card). Si el artículo tiene `image`, se usa esa; si no, la imagen general del sitio (`public/og-image.png`).
 
 Sugerencia: publicá un hilo corto con las ideas clave y poné el enlace al final o en una respuesta.
 
