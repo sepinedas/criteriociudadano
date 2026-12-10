@@ -14,6 +14,9 @@ const articulos = defineCollection({
       temas: z.array(z.string()).default([]),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      // Crédito de la foto de portada (autor, licencia, fuente) y enlace opcional a su origen
+      imageCredit: z.string().optional(),
+      imageCreditUrl: z.string().url().optional(),
       // Texto sugerido para compartir en X (si no se pone, se usa el título)
       tweet: z.string().optional(),
       draft: z.boolean().default(false),

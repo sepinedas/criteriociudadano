@@ -4,6 +4,8 @@ description: "El Gobierno quiere que la ciudadanía decida si se abre la minerí
 date: 2026-12-09
 tipo: analisis
 temas: ["Ambiente", "Minería", "Asamblea Legislativa", "Referéndum"]
+image: ./img/referendum-crucitas.jpg
+imageAlt: "Ilustración de cerros boscosos con un tajo minero a cielo abierto y el río San Juan en primer plano, junto al texto «Referéndum sobre Crucitas»"
 tweet: "¿Minería a cielo abierto en Crucitas por referéndum? El proyecto no abarca solo Crucitas sino todo Cutris (84.800 ha). Revisamos costos, daño ambiental, otros países y si la Sala IV lo dejaría pasar."
 ---
 

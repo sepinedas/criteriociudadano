@@ -4,6 +4,10 @@ description: "La presidenta Fernández volvió a defender el expediente 25.614, 
 date: 2026-12-09
 tipo: analisis
 temas: ["Seguridad", "Asamblea Legislativa", "Derechos humanos"]
+image: ./img/ley-gerson-rosales.jpg
+imageAlt: "Oficiales de la Fuerza Pública sostienen sus diplomas de la Academia Nacional de Policía, bajo el texto «Ley Gerson Rosales»"
+imageCredit: "Foto: graduación de la Academia Nacional de Policía, 17 de febrero de 2025. Eduardo González / Presidencia de la República, dominio público, vía Wikimedia Commons"
+imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Graduaci%C3%B3n_de_polic%C3%ADas_en_Costa_Rica_17_feb_2025_05.jpg"
 tweet: "¿La Ley Gerson Rosales permite a la policía matar sin consecuencias? No exactamente, pero sí invierte quién debe probar qué. Y Perú, Brasil y Argentina ya probaron algo parecido."
 ---
 

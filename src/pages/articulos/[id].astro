@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { articulo, articulos } = Astro.props;
 const { Content } = await render(articulo);
-const { title, description, date, updated, tipo, temas, image, imageAlt, tweet } = articulo.data;
+const { title, description, date, updated, tipo, temas, image, imageAlt, imageCredit, imageCreditUrl, tweet } = articulo.data;
 const url = new URL(`/articulos/${articulo.id}/`, SITE.url).href;
 const relacionados = articulos
   .filter((a) => a.id !== articulo.id && a.data.temas.some((t) => temas.includes(t)))
@@ -44,7 +44,16 @@ const relacionados = articulos
       <ShareButtons url={url} text={tweet ?? title} />
     </header>
 
-    {image && <img class="cover" src={image.src} alt={imageAlt ?? ''} width={image.width} height={image.height} />}
+    {image && (
+      <figure class="cover-fig">
+        <img class="cover" src={image.src} alt={imageAlt ?? ''} width={image.width} height={image.height} />
+        {imageCredit && (
+          <figcaption class="credit">
+            {imageCreditUrl ? <a href={imageCreditUrl} rel="noopener">{imageCredit}</a> : imageCredit}
+          </figcaption>
+        )}
+      </figure>
+    )}
 
     <div class="prose">
       <Content />

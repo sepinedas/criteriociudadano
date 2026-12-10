@@ -4,6 +4,10 @@ description: "En X discutimos en 280 caracteres. Aquí vamos a desarrollar los a
 date: 2026-12-08
 tipo: opinion
 temas: ["Criterio Ciudadano"]
+image: ./img/bienvenida.jpg
+imageAlt: "Tres esferas de piedra del Diquís en la entrada del edificio de la Asamblea Legislativa, junto al texto «Ahora tenemos página propia»"
+imageCredit: "Foto: esferas del Diquís en la Asamblea Legislativa. Mario R. Durán Ortiz (Mariordo), CC BY-SA 4.0, vía Wikimedia Commons"
+imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Diquis_Stone_Spheres_Asamblea_Legislativa_CRI_06_2023_4119.jpg"
 tweet: "Criterio Ciudadano ya tiene su propia página: análisis y opinión con datos y fuentes, sin el límite de 280 caracteres."
 ---
 
