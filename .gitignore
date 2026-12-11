@@ -5,7 +5,8 @@ dist/
 .DS_Store
 # Restos locales de la app anterior (no subir)
 .venv/
-data/
+data/*
+!data/conteo-proyectos-2026/
 __pycache__/
 *.pyc
 *.db
